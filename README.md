@@ -58,6 +58,9 @@ OpenWeather::Current.rectangle_zone(12, 32, 15, 37, 10, options)
 # get current weather for cities around a point
 OpenWeather::Current.circle_zone(55.5, 37.5, 10, options)
 
+# get current weather by zip code (zip,country_code)
+OpenWeather::Current.zip("33704,US", options)
+
 # By default temperature is returned in fahrenheit to get the current weather in degrees celsius use unit as follows.
 options = { units: "metric", APPID: "1111111111" }
 OpenWeather::Current.city("Cochin, IN", options)
@@ -117,7 +120,7 @@ OpenWeather::History.city_id("1273874", options)
 OpenWeather::History.geocode(9.94, 76.26, options)
 ```
 
-Doucumentation about the weather forecast end-point:
+Documentation about the weather forecast end-point:
 http://openweathermap.org/forecast
 
 

@@ -17,6 +17,12 @@ module OpenWeather
     def geocode(lat, lon, options = {})
       new(options.merge(lat: lat, lon: lon)).retrieve
     end
+
+    # Zip code format: '33704,US'
+    # Usage: OpenWeather::Current.zip('33704,US')
+    def zip(zip_code, options = {})
+      new(options.merge(zip: zip_code)).retrieve
+    end
   end
 
   module SeveralCitiesClassMethods

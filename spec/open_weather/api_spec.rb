@@ -31,6 +31,22 @@ describe 'Open weather Current API' do
     end
   end
 
+  context '.zip' do
+    it 'returns current weather for a valid zip code' do
+      response = VCR.use_cassette('api/current_zip_valid') do
+        OpenWeather::Current.zip('33704,US')
+      end
+      response['cod'].should eq(200)
+    end
+
+    it 'returns error if the zip code is invalid' do
+      response = VCR.use_cassette('api/current_zip_invalid') do
+        OpenWeather::Current.zip('00000,US')
+      end
+      response['cod'].should eq('404')
+    end
+  end
+
   context '.geocode' do
     it 'return current weather for geocode of cochi' do
       response = VCR.use_cassette('api/current_geocode_valid') do
